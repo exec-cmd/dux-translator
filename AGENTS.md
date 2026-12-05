@@ -20,7 +20,7 @@ Read the relevant file and test before changing behavior. Prefer the smallest ch
 - `tests/providers.test.mjs` loads `Providers.js` in a `node:vm` context and covers request shape, response parsing and the id migration.
 - `assets/logo.svg` is the logo, used in the READMEs.
 - `install.sh` / `uninstall.sh` are POSIX `sh`.
-- `README.md` and `README_RU.md` are full mirrors in English and Russian.
+- `README.md` and `README.RU.md` are full mirrors in English and Russian.
 
 ## Development commands
 
@@ -46,4 +46,4 @@ QML has no automated test. After QML changes, reload the plugin, open the popout
 
 ## Documentation and delivery
 
-Keep `README.md` and `README_RU.md` in sync with each other and with the code (settings, defaults, paths, commands). Do not commit, tag, push or publish unless the user explicitly asks.
+Keep `README.md` and `README.RU.md` in sync with each other and with the code (settings, defaults, paths, commands). Do not commit, tag, push or publish unless the user explicitly asks.

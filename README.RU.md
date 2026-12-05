@@ -1,25 +1,28 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="Логотип Dux Translate" width="128">
+<h1>Dux Translate</h1>
+<img src="assets/logo.svg" alt="Логотип Dux Translate" width="128" />
 
-# Dux Translate
+<p>Небольшой переводчик для верхней панели и лаунчера <a href="https://github.com/duxlabs-dev/dux-shell">Dux Shell</a>.</p>
 
-**Небольшой переводчик для верхней панели и лаунчера [Dux Shell](https://github.com/duxlabs-dev/dux-shell).**
+<p>
+  <a href="https://github.com/exec-cmd/dux-translater/actions/workflows/ci.yml"><img src="https://github.com/exec-cmd/dux-translater/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/Dux%20Shell-2.x-9ccbfb?labelColor=101418" alt="Dux Shell 2.x" />
+  <img src="https://img.shields.io/badge/pure-QML-9ccbfb?labelColor=101418" alt="Pure QML" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-b9c8da?labelColor=101418" alt="License: MIT" /></a>
+</p>
 
-Google Cloud Translation, DeepL или любая модель OpenRouter. Чистый QML: без Python и дополнительных пакетов.
-
-[![CI](https://github.com/exec-cmd/dux-translater/actions/workflows/ci.yml/badge.svg)](https://github.com/exec-cmd/dux-translater/actions/workflows/ci.yml)
-![Dux Shell 2.x](https://img.shields.io/badge/Dux%20Shell-2.x-9ccbfb?labelColor=101418)
-![QML](https://img.shields.io/badge/pure-QML-9ccbfb?labelColor=101418)
-[![License: MIT](https://img.shields.io/badge/license-MIT-b9c8da?labelColor=101418)](LICENSE)
-
-[English](README.md) | Русский
-
-<img src="docs/popout.png" alt="Окно перевода из верхней панели" width="460">
+<p>
+  <a href="README.md">English</a> · <strong>Русский</strong>
+  &nbsp;|&nbsp;
+  <a href="#установка">Установка</a> · <a href="#использование">Использование</a> · <a href="#провайдеры-и-ключи">Провайдеры</a>
+</p>
 
 </div>
 
-## Возможности
+## О программе
+
+Google Cloud Translation, DeepL или любая модель OpenRouter. Чистый QML: без Python и дополнительных пакетов.
 
 - **Окно в панели.** Нажмите на иконку, введите или вставьте текст, нажмите Enter.
 - **Правый клик по иконке** переводит текст из буфера обмена и открывает окно.
@@ -27,30 +30,59 @@ Google Cloud Translation, DeepL или любая модель OpenRouter. Чи�
 - **Перевод изображений** через модели OpenRouter с поддержкой картинок: вставьте скриншот по Ctrl+V.
 - **Пары языков.** Списки языков с поиском, источник Auto, кнопка обмена, четыре последние пары чипами.
 - **Интерфейс на английском и русском**, по языку шелла.
-- Ключи передаются только в заголовках запросов, никогда в URL, командной строке или логах.
+- **Ключи только в заголовках.** API-ключи передаются только в заголовках запросов, никогда в URL, командной строке или логах.
 
-## Требования
+### Требования
 
 - Dux Shell 2.x (проверено на 2.1.2 с niri). DankMaterialShell 1.x больше не поддерживается; для него остаётся последний коммит 1.x этого плагина (`a6bb3b9`).
-- API-ключ одного из провайдеров (см. [Провайдеры и ключи](#провайдеры-и-ключи))
-- `wl-clipboard`, только для вставки картинок
+- API-ключ одного из провайдеров (см. [Провайдеры и ключи](#провайдеры-и-ключи)).
+- `wl-clipboard`, только для вставки картинок.
+
+## Скриншоты
+
+<p align="center">
+  <img src="docs/popout.png" alt="Окно перевода из верхней панели" width="460" />
+  <br />
+  <sub>Окно перевода из верхней панели</sub>
+</p>
 
 ## Установка
+
+### Linux
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/exec-cmd/dux-translater/main/install.sh | sh
+```
+
+Установщик скачивает `src/` в `~/.config/dms/plugins/duxTranslate`, удаляет старый каталог `dmsTranslate` при обновлении с 1.x и предлагает перезагрузить плагин командой `dms ipc call plugins reload duxTranslate`.
+
+### Добавление на панель
+
+1. Settings → Plugins → Scan for Plugins, затем включите **Dux Translate**.
+2. В настройках плагина выберите провайдера и введите его API-ключ.
+3. Settings → Dank Bar → добавьте виджет **Dux Translate** в нужную секцию.
+
+### Другие способы
+
+Установка из локального клона (поддерживает `--link` для разработки и `--force` для замены постороннего каталога):
 
 ```bash
 git clone https://github.com/exec-cmd/dux-translater.git
 cd dux-translater
-./install.sh
+./install.sh          # или ./install.sh --link
 dms ipc call plugins reload duxTranslate
 ```
 
 `install.sh` копирует `src/` в `~/.config/dms/plugins/duxTranslate`. С `--link` вместо копии создаётся симлинк, и правки в репозитории применяются после перезагрузки плагина. Существующий каталог другого плагина без `--force` не заменяется.
 
-## Добавление на панель
+### Обновление и удаление
 
-1. Settings → Plugins → Scan for Plugins, затем включите **Dux Translate**.
-2. В настройках плагина выберите провайдера и введите его API-ключ.
-3. Settings → Dank Bar → добавьте виджет **Dux Translate** в нужную секцию.
+```bash
+git pull && ./install.sh   # с --link не нужно, достаточно перезагрузки
+./uninstall.sh
+```
+
+`uninstall.sh` удаляет только каталог плагина. Настройки и ключи остаются в `plugin_settings.json` под `duxTranslate`; при необходимости удалите эту запись вручную.
 
 ## Использование
 
@@ -62,7 +94,7 @@ dms ipc call plugins reload duxTranslate
 
 **Изображения.** Скопируйте картинку (например, скриншот niri) и нажмите Ctrl+V в поле ввода или кнопку **Image**. Картинки работают только с OpenRouter и моделью, которая принимает изображения (модель по умолчанию `z-ai/glm-5.3-flash` принимает). Google Cloud Translation v2 и DeepL `/v2/translate` принимают только текст.
 
-## Провайдеры и ключи
+### Провайдеры и ключи
 
 | Провайдер | Ключ | Примечания |
 |---|---|---|
@@ -74,7 +106,7 @@ API-ключи хранятся **открытым текстом** в `plugin_s
 
 Переводимый текст отправляется выбранному провайдеру.
 
-## Горячая клавиша
+### Горячая клавиша
 
 Добавьте бинд в `~/.config/niri/config.kdl`:
 
@@ -86,29 +118,6 @@ binds {
 
 Чтобы клавиша работала, виджет должен быть на панели.
 
-## Переход с DMS Translate 1.x
+### Переход с DMS Translate 1.x
 
 Id плагина изменился с `dmsTranslate` на `duxTranslate`. `install.sh` удаляет старый каталог плагина. При первой загрузке новый плагин копирует из старого id провайдера, ключи, модель, промпт, пару языков и недавние пары; значения, которые уже есть, не перезаписываются. Вручную остаются три шага: включите **Dux Translate** в Settings → Plugins, заново добавьте его виджет на панель и замените `dmsTranslate` на `duxTranslate` в бинде. Старая запись `dmsTranslate` остаётся в `plugin_settings.json`, пока вы её не удалите.
-
-## Обновление и удаление
-
-```bash
-git pull && ./install.sh   # с --link не нужно, достаточно перезагрузки
-./uninstall.sh
-```
-
-`uninstall.sh` удаляет только каталог плагина. Настройки и ключи остаются в `plugin_settings.json` под `duxTranslate`; при необходимости удалите эту запись вручную.
-
-## Разработка
-
-```bash
-node --test tests/*.test.mjs              # сборка запросов, разбор ответов, миграция
-shellcheck install.sh uninstall.sh
-./install.sh --link && dms ipc call plugins reload duxTranslate
-```
-
-Правила репозитория описаны в [AGENTS.md](AGENTS.md).
-
-## Лицензия
-
-MIT. См. [LICENSE](LICENSE).

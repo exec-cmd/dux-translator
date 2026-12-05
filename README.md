@@ -1,25 +1,28 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="Dux Translate logo" width="128">
+<h1>Dux Translate</h1>
+<img src="assets/logo.svg" alt="Dux Translate logo" width="128" />
 
-# Dux Translate
+<p>A small translator for the top bar and the launcher of <a href="https://github.com/duxlabs-dev/dux-shell">Dux Shell</a>.</p>
 
-**A small translator for the top bar and the launcher of [Dux Shell](https://github.com/duxlabs-dev/dux-shell).**
+<p>
+  <a href="https://github.com/exec-cmd/dux-translater/actions/workflows/ci.yml"><img src="https://github.com/exec-cmd/dux-translater/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/Dux%20Shell-2.x-9ccbfb?labelColor=101418" alt="Dux Shell 2.x" />
+  <img src="https://img.shields.io/badge/pure-QML-9ccbfb?labelColor=101418" alt="Pure QML" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-b9c8da?labelColor=101418" alt="License: MIT" /></a>
+</p>
 
-Google Cloud Translation, DeepL or any OpenRouter model. Pure QML: no Python, no extra packages.
-
-[![CI](https://github.com/exec-cmd/dux-translater/actions/workflows/ci.yml/badge.svg)](https://github.com/exec-cmd/dux-translater/actions/workflows/ci.yml)
-![Dux Shell 2.x](https://img.shields.io/badge/Dux%20Shell-2.x-9ccbfb?labelColor=101418)
-![QML](https://img.shields.io/badge/pure-QML-9ccbfb?labelColor=101418)
-[![License: MIT](https://img.shields.io/badge/license-MIT-b9c8da?labelColor=101418)](LICENSE)
-
-English | [Русский](README_RU.md)
-
-<img src="docs/popout.png" alt="The Translate popout in the top bar" width="460">
+<p>
+  <strong>English</strong> · <a href="README.RU.md">Русский</a>
+  &nbsp;|&nbsp;
+  <a href="#install">Install</a> · <a href="#usage">Usage</a> · <a href="#providers-and-keys">Providers</a>
+</p>
 
 </div>
 
-## Features
+## About
+
+Google Cloud Translation, DeepL or any OpenRouter model. Pure QML: no Python, no extra packages.
 
 - **Popout in the bar.** Click the icon, type or paste text, press Enter.
 - **Right click on the icon** translates the text in the clipboard and opens the popout.
@@ -27,32 +30,61 @@ English | [Русский](README_RU.md)
 - **Image translation** through OpenRouter vision models: paste a screenshot with Ctrl+V.
 - **Language pairs.** Searchable language lists, Auto source, a swap button, the last four pairs as chips.
 - **Interface in English and Russian**, following the shell language.
-- Keys go only into request headers, never into URLs, command lines or logs.
+- **Header-only keys.** API keys go only into request headers, never into URLs, command lines or logs.
 
-## Requirements
+### Requirements
 
 - Dux Shell 2.x (tested on 2.1.2 with niri). DankMaterialShell 1.x is no longer supported; stay on the last 1.x commit of this plugin (`a6bb3b9`) for it.
-- An API key for one provider (see [Providers and keys](#providers-and-keys))
-- `wl-clipboard`, only for pasting images
+- An API key for one provider (see [Providers and keys](#providers-and-keys)).
+- `wl-clipboard`, only for pasting images.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/popout.png" alt="The Translate popout in the top bar" width="460" />
+  <br />
+  <sub>The Translate popout in the top bar</sub>
+</p>
 
 ## Install
 
-```bash
-git clone https://github.com/exec-cmd/dux-translater.git
-cd dux-translater
-./install.sh
-dms ipc call plugins reload duxTranslate
+### Linux
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/exec-cmd/dux-translater/main/install.sh | sh
 ```
 
-`install.sh` copies `src/` to `~/.config/dms/plugins/duxTranslate`. `--link` makes a symlink instead, so edits in the repo apply after a reload. An existing directory that is not this plugin is never replaced without `--force`.
+The installer downloads `src/` into `~/.config/dms/plugins/duxTranslate`, migrates from the legacy `dmsTranslate` plugin directory if present, and offers to reload the plugin via `dms ipc call plugins reload duxTranslate`.
 
-## Add to the bar
+### Add to the bar
 
 1. Settings → Plugins → Scan for Plugins, then turn on **Dux Translate**.
 2. Pick a provider and enter its API key in the plugin settings.
 3. Settings → Dank Bar → add the **Dux Translate** widget to a section.
 
-## Use
+### Other methods
+
+Install from a local clone (supports `--link` for development and `--force` to replace an unrelated directory):
+
+```bash
+git clone https://github.com/exec-cmd/dux-translater.git
+cd dux-translater
+./install.sh          # or ./install.sh --link
+dms ipc call plugins reload duxTranslate
+```
+
+`install.sh` copies `src/` to `~/.config/dms/plugins/duxTranslate`. `--link` makes a symlink instead, so edits in the repo apply after a reload. An existing directory that is not this plugin is never replaced without `--force`.
+
+### Update and remove
+
+```bash
+git pull && ./install.sh   # not needed with --link; just reload
+./uninstall.sh
+```
+
+`uninstall.sh` removes only the plugin directory. The settings and keys stay in `plugin_settings.json` under `duxTranslate`; delete that entry by hand if you need to.
+
+## Usage
 
 **Popout.** Enter translates and Shift+Enter adds a new line. Type in a language list to search it. The source language can be Auto. The swap button swaps the languages and moves the last translation into the input. The last four language pairs you used appear as chips under the lists, so one click switches back. The current pair is remembered.
 
@@ -62,7 +94,7 @@ dms ipc call plugins reload duxTranslate
 
 **Images.** Copy an image (for example a niri screenshot) and press Ctrl+V in the input or click **Image**. Images work only with OpenRouter and a model that accepts image input (the default `z-ai/glm-5.3-flash` does). Google Cloud Translation v2 and DeepL `/v2/translate` accept text only.
 
-## Providers and keys
+### Providers and keys
 
 | Provider | Key | Notes |
 |---|---|---|
@@ -74,7 +106,7 @@ API keys are stored as **plain text** in the shell's `plugin_settings.json` (in 
 
 The text you translate is sent to the selected provider.
 
-## Keyboard shortcut
+### Keyboard shortcut
 
 Add a bind to `~/.config/niri/config.kdl`:
 
@@ -86,29 +118,6 @@ binds {
 
 The widget must be on the bar for the shortcut to work.
 
-## Upgrading from DMS Translate 1.x
+### Upgrading from DMS Translate 1.x
 
-The plugin id changed from `dmsTranslate` to `duxTranslate`. `install.sh` removes the old plugin directory. On the first load the new plugin copies your provider, keys, model, prompt, language pair and recent pairs from the old id, and leaves values that already exist. Two steps stay manual: turn on **Dux Translate** in Settings → Plugins, add its widget to the bar again, and change `dmsTranslate` to `duxTranslate` in your keybind. The old `dmsTranslate` entry stays in `plugin_settings.json` until you delete it.
-
-## Update and remove
-
-```bash
-git pull && ./install.sh   # not needed with --link; just reload
-./uninstall.sh
-```
-
-`uninstall.sh` removes only the plugin directory. The settings and keys stay in `plugin_settings.json` under `duxTranslate`; delete that entry by hand if you need to.
-
-## Development
-
-```bash
-node --test tests/*.test.mjs              # request building, response parsing, migration
-shellcheck install.sh uninstall.sh
-./install.sh --link && dms ipc call plugins reload duxTranslate
-```
-
-See [AGENTS.md](AGENTS.md) for the repository rules.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+The plugin id changed from `dmsTranslate` to `duxTranslate`. `install.sh` removes the old plugin directory. On the first load the new plugin copies your provider, keys, model, prompt, language pair and recent pairs from the old id, and leaves values that already exist. Three steps stay manual: turn on **Dux Translate** in Settings → Plugins, add its widget to the bar again, and change `dmsTranslate` to `duxTranslate` in your keybind. The old `dmsTranslate` entry stays in `plugin_settings.json` until you delete it.
