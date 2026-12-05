@@ -25,7 +25,7 @@ while [ $# -gt 0 ]; do
 done
 
 id=duxTranslate
-repo_url="https://github.com/exec-cmd/dux-translater/archive/refs/heads/main.tar.gz"
+repo_url="https://github.com/exec-cmd/dux-translator/archive/refs/heads/main.tar.gz"
 remote=0
 src_dir=""
 
